@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Campus Challenge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== START SCREEN ===== -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-screen-content">
+      <div class="start-logo">
+        <img src="logo.png" alt="charity: water logo" width="80" height="80" />
+      </div>
+      <h1 class="start-title">Water Campus Challenge</h1>
+      <p class="start-desc">A fun puzzle game inspired by the mission to bring clean water to every person on the planet.</p>
+      <button type="button" class="btn-start" id="startGameBtn">Start Game</button>
+      <div class="start-howto">
+        <h3>How to Play</h3>
+        <ol>
+          <li><strong>Phase 1 — Sort the Cylinders:</strong> Tap a cylinder, then tap another to pour the top color into it. Sort all colors so each cylinder holds only one color.</li>
+          <li><strong>Phase 2 — Memory Match:</strong> Once the cylinders are sorted, the card grid unlocks. Flip cards to find all 8 matching charity icon pairs before time runs out!</li>
+          <li><strong>Phase 3 — Victory:</strong> Watch the boy deliver clean water to the campus!</li>
+        </ol>
+      </div>
+      <p class="start-footer">Learn more at <a href="https://www.charitywater.org" target="_blank" rel="noopener noreferrer">charitywater.org</a></p>
+    </div>
+  </div>
+
+  <!-- ===== GAME CONTENT ===== -->
+  <div class="game-app hidden" id="gameApp">
+    <header class="top-bar" style="flex-direction: column; align-items: center; text-align: center; gap: 8px;">
+      <div style="width: 100%;">
+        <div style="margin: 0 auto 6px auto; display: flex; justify-content: center;">
+          <img src="logo.png" alt="charity: water logo" width="44" height="44" style="display:block;" />
+        </div>
+        <h1>Water Campus Challenge</h1>
+        <p class="phase-label" id="phaseLabel">Phase 1: Sort the Cylinders</p>
+      </div>
+      <div class="timer-box hidden" id="timerBox" style="margin-top: 4px;">
+        <span class="timer-label">Time</span>
+        <span class="timer-value" id="timerValue">1:30</span>
+      </div>
+    </header>
+
+    <section class="upper-zone">
+      <div class="grid-panel locked" id="gridPanel">
+        <div class="grid-header">
+          <span class="source-badge">🧩 Memory Match</span>
+          <span class="target-badge">Match all 8 pairs</span>
+        </div>
+        <div class="pipe-grid" id="pipeGrid" aria-label="4 by 4 card matching grid"></div>
+        <div class="grid-lock-overlay" id="gridLockOverlay">
+          <span>🔒 Locked</span>
+          <p>Sort all 6 cylinders to power up the grid</p>
+        </div>
+      </div>
+      <div class="power-beam" id="powerBeam" aria-hidden="true"></div>
+    </section>
+
+    <section class="cylinder-zone" id="cylinderZone" aria-label="Color sorting cylinders">
+      <p class="zone-hint" id="zoneHint">Tap a cylinder, then tap another to pour the top color.</p>
+      <div class="cylinders" id="cylinders"></div>
+    </section>
+
+    <section class="victory-scene" id="victoryScene">
+      <div class="valve" id="valve">
+        <div class="valve-wheel"></div>
+        <div class="valve-pipe"></div>
+      </div>
+      <div class="bucket" id="bucket">
+        <div class="bucket-handle"></div>
+        <div class="bucket-body"></div>
+        <div class="bucket-water" id="bucketWater"></div>
+      </div>
+      <div class="boy" id="boy">
+        <div class="boy-head"></div>
+        <div class="boy-face">
+          <div class="boy-mouth"></div>
+        </div>
+        <div class="boy-body"></div>
+        <div class="boy-arm left"></div>
+        <div class="boy-arm right" id="pumpArm"></div>
+        <div class="boy-leg left"></div>
+        <div class="boy-leg right"></div>
+        <div class="boy-wave" id="boyWave">👋</div>
+      </div>
+    </section>
+
+    <p class="status" id="status">Sort each color into its own cylinder.</p>
+
+    <footer style="text-align: center; margin-top: 24px; font-size: 0.82rem; opacity: 0.9; color: #fff; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">
+      💛 100% of public donations go directly to water projects.
+    </footer>
+
+    <div class="session-complete hidden" id="sessionComplete">
+      <div class="complete-card">
+        <h2>Session Complete!</h2>
+        <p class="complete-msg">Clean water delivered to campus.</p>
+        <div class="reward">
+          <span class="reward-label">Campus Reward Points</span>
+          <span class="reward-points" id="rewardPoints">+150</span>
+        </div>
+        <button type="button" class="btn-primary" id="playAgainBtn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
